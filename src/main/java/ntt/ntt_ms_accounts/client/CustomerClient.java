@@ -15,7 +15,7 @@ public class CustomerClient {
     public Mono<PersonalCustomerResponseDto> getCustomerById(String id) {
         return webClientBuilder.build()
                 .get()
-                .uri("lb://ntt-ms-api-gateway/customers/personal/{id}", id)
+                .uri("http://ntt-ms-customers/customers/personal/{id}", id)
                 .retrieve()
                 .bodyToMono(PersonalCustomerResponseDto.class);
     }
